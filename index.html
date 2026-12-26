@@ -755,7 +755,10 @@ function renderMobileSchedule() {
         const v0=wd.schedules[m][d][0]||'',v1=wd.schedules[m][d][1]||'';
         const v=(v0===v1?v0:(v0===''&&v1===''?'':'미정'));
         const sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·', cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
-        html+='<td class="mobile-grid-cell weekday-cell"><div class="mobile-grid-slots weekday-aligned-slots"><button class="mobile-grid-slot weekday-am-disabled" type="button" disabled aria-label="'+esc(members[m])+' '+DAYS[d]+' 오전 비활성화">오전</button><button class="mobile-grid-slot weekday-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' 오후 '+(v||'미입력')+'" onclick="toggleWeekday('+m+','+d+')"><small>오후</small><strong>'+sym+'</strong></button></div></td>
+        html += '<td class="mobile-grid-cell weekday-cell"><div class="mobile-grid-slots weekday-aligned-slots">';
+        html += '<button class="mobile-grid-slot weekday-am-disabled" type="button" disabled>오전</button>';
+        html += '<button class="mobile-grid-slot weekday-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' 오후 '+(v||'미입력')+'" onclick="toggleWeekday('+m+','+d+')"><small>오후</small><strong>'+sym+'</strong></button>';
+        html += '</div></td>';
       } else {
         html+='<td class="mobile-grid-cell"><div class="mobile-grid-slots">';
         for(let a=0;a<2;a++){
