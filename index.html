@@ -403,6 +403,17 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
  .weekday-slot { height:44px !important; min-height:44px !important; line-height:44px !important; font-size:14px !important; }
  .mobile-grid-slot { touch-action:manipulation; }
 }
+
+/* v11: make schedule labels/touch sizing apply to narrow content even in desktop device preview */
+@media (max-width:1000px) {
+ #scheduleMobile .split-slot { height:46px !important; min-height:46px !important; box-sizing:border-box !important; }
+ #scheduleMobile .split-slot small { font-size:11px !important; font-weight:800 !important; }
+ #scheduleMobile .split-slot strong { font-size:15px !important; }
+ #scheduleMobile .mobile-grid-cell { min-height:98px !important; height:98px !important; }
+ #scheduleMobile .mobile-grid-slots { gap:4px !important; }
+ #scheduleMobile .mobile-date-head.saturday { background:#e2edff !important; color:#1558bd !important; }
+ #scheduleMobile .mobile-date-head.saturday strong,#scheduleMobile .mobile-date-head.saturday small { color:#1558bd !important; }
+}
 </style>
 </head>
 <body>
