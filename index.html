@@ -390,6 +390,10 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .memo-td textarea { display:block; width:100% !important; min-width:0 !important; min-height:44px !important; height:44px !important; max-height:110px; padding:6px 7px !important; font-size:11px !important; line-height:1.35 !important; resize:vertical; border:1px solid #e3e9f1 !important; border-radius:6px; background:#fff !important; }
   .memo-td textarea:focus { outline:2px solid #9bbcf4; }
 }
+
+/* v7: inline version next to title */
+.header-version { display:inline-block; margin-left:5px; vertical-align:middle; font-size:10px; color:var(--text3); }
+.header-title { white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -401,7 +405,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 <div class="toast" id="toast"></div>
 
 <div class="header">
-  <div class="header-title">틀뢴공대 <span>공격대 스케줄</span><br><span class="header-version">v1.03</span></div>
+  <div class="header-title">틀뢴공대 <span>공격대 스케줄</span> <span class="header-version">v2</span></div>
   <div class="header-spacer"></div>
   <div class="week-nav" id="weekNav">
     <button onclick="changeWeek(-1)">&#8249;</button>
