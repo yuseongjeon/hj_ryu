@@ -565,6 +565,26 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .memo-card .memo-td textarea { font-size:14px !important; line-height:1.5 !important; }
 }
 
+
+/* v21: PC restores the original native schedule table design; mobile grid stays mobile-only */
+@media (min-width:769px) {
+  .sched-card .table-wrap { overflow-x:auto !important; background:var(--surface2) !important; }
+  .sched-card #schedTable { display:table !important; width:100% !important; min-width:850px !important; table-layout:auto !important; border-collapse:collapse !important; }
+  .sched-card #scheduleMobile { display:none !important; }
+  .sched-card table.sched th,.sched-card table.sched td { font-family:inherit !important; }
+  .sched-card table.sched .th-day { padding:7px 5px !important; font-size:12px !important; }
+  .sched-card table.sched .th-day .d-sub { font-size:11px !important; }
+  .sched-card table.sched .th-ampm-toggle { font-size:11px !important; }
+  .sched-card table.sched .th-ampm-inner { padding:6px 5px !important; }
+  .sched-card table.sched .td-name input { font-size:14px !important; font-weight:700 !important; width:100px !important; }
+  .sched-card table.sched .td-sched { padding:9px 5px !important; font-size:15px !important; font-weight:800 !important; }
+  .sched-card table.sched .td-sched.mj { font-size:12px !important; }
+  .sched-card table.sched .td-col-collapsed,.sched-card table.sched .th-ampm-collapsed { width:18px !important; min-width:18px !important; }
+  .sched-memo-wrap { display:flex !important; gap:12px !important; align-items:stretch !important; }
+  .sched-card { flex:0 0 70% !important; min-width:0 !important; }
+  .memo-card { flex:0 0 calc(30% - 12px) !important; min-width:0 !important; }
+}
+
 </style>
 </head>
 <body>
