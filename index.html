@@ -330,6 +330,35 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .memo-name-th,.memo-name-td { width:84px; min-width:84px; }
   .memo-td textarea { min-height:76px; }
 }
+
+/* v5 mobile usability refinements requested */
+@media (max-width:600px) {
+  /* Week selector and save action share one compact top row */
+  .header { grid-template-columns:minmax(0,1fr) 76px !important; column-gap:7px; row-gap:6px; }
+  .header-title { grid-column:1 / -1 !important; }
+  #weekNav { grid-column:1 !important; grid-row:2; width:100%; min-width:0; }
+  .btn-today { grid-column:2 !important; grid-row:2; width:76px; min-width:0; padding:6px 3px; justify-content:center; }
+  .btn-save { grid-column:2 !important; grid-row:2; align-self:stretch; width:76px; min-width:0; margin:0 !important; padding:0 4px !important; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .btn-save svg { display:none; }
+  .btn-save { font-size:13px; }
+  .header-spacer { display:none !important; }
+  .save-status { grid-column:1 !important; grid-row:3; }
+
+  /* Summary: fit seven days across phone, short compact text inputs */
+  .summary-wrap { overflow-x:hidden !important; }
+  table.summary { width:100% !important; min-width:0 !important; table-layout:fixed; }
+  .sum-row-label { width:34px !important; min-width:34px !important; padding:0 2px !important; font-size:9px !important; }
+  .sum-date-th { min-width:0 !important; width:auto; padding:3px 1px !important; }
+  .sum-date-num { font-size:9px !important; }
+  .sum-date-day { font-size:10px !important; }
+  .sum-input-td textarea { min-width:0 !important; width:100% !important; min-height:34px !important; height:38px !important; padding:3px 1px !important; font-size:10px !important; line-height:1.2 !important; }
+
+  /* Memo rows: compact, still comfortable to tap/edit */
+  .memo-name-th,.memo-name-td { width:64px !important; min-width:64px !important; padding:0 3px !important; font-size:10px !important; }
+  .memo-td { padding:0 !important; }
+  .memo-td textarea { min-height:48px !important; height:48px !important; max-height:72px; padding:5px 6px !important; font-size:11px !important; line-height:1.3 !important; resize:vertical; }
+  table.memo th { padding:4px 2px !important; font-size:10px !important; }
+}
 </style>
 </head>
 <body>
