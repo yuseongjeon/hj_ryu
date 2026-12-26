@@ -451,6 +451,59 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
  .sum-input-td { width:auto !important; min-width:0 !important; padding:1px !important; }
  .sum-input-td textarea { display:block !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:100% !important; height:48px !important; min-height:48px !important; max-height:100px !important; padding:2px !important; font-size:9px !important; line-height:1.2 !important; text-align:center !important; overflow-wrap:anywhere !important; resize:vertical !important; }
 }
+/* v14: improve member-name readability on mobile schedule */
+@media (max-width:600px) {
+  .mobile-grid-name { font-size:12px !important; font-weight:800 !important; }
+}
+
+/* v16: desktop restore native schedule table and use balanced two-column layout */
+@media (min-width:769px) {
+  .sched-memo-wrap { display:grid !important; grid-template-columns:minmax(0, 2fr) minmax(300px, 1fr) !important; gap:16px !important; align-items:start !important; }
+  .sched-card,.memo-card { width:auto !important; min-width:0 !important; flex:none !important; }
+  .sched-card .table-wrap { overflow-x:auto !important; }
+  .sched-card table.sched { display:table !important; width:100% !important; min-width:620px !important; table-layout:fixed !important; }
+  .sched-card .schedule-mobile { display:none !important; }
+  .sched-card table.sched colgroup col:last-child { display:none !important; }
+  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:120px !important; }
+  .sched-card table.sched th.th-day { padding:8px 4px !important; font-size:12px !important; }
+  .sched-card table.sched th.th-ampm-toggle { padding:5px 2px !important; }
+  .sched-card table.sched td.td-sched { padding:9px 4px !important; font-size:14px !important; font-weight:800 !important; }
+  .sched-card table.sched td.td-col-collapsed,.sched-card table.sched th.th-ampm-collapsed { width:20px !important; }
+  .memo-card .table-wrap { overflow-x:auto !important; }
+  table.memo { width:100% !important; table-layout:fixed !important; }
+  .memo-name-th,.memo-name-td { width:100px !important; min-width:100px !important; }
+  .memo-td textarea { font-size:12px !important; min-height:66px !important; }
+}
+
+
+/* v17: expand desktop schedule table across card; suppress duplicate mobile grid */
+@media (min-width:769px) {
+  .sched-card { min-width:0 !important; }
+  .sched-card .table-wrap { width:100% !important; overflow-x:hidden !important; }
+  .sched-card table.sched { width:100% !important; min-width:0 !important; max-width:100% !important; table-layout:fixed !important; }
+  .sched-card table.sched colgroup col:first-child { width:112px !important; }
+  .sched-card table.sched colgroup col:not(:first-child):not(:last-child) { width:auto !important; }
+  .sched-card table.sched colgroup col:last-child { width:0 !important; display:none !important; }
+  .sched-card table.sched tr > th:last-child:not(.col-name),
+  .sched-card table.sched tr > td:last-child:not(.col-name) { display:none !important; }
+  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:112px !important; min-width:112px !important; }
+  .sched-card table.sched th.th-day { font-size:13px !important; padding:9px 4px !important; }
+  .sched-card table.sched th.th-ampm-toggle { font-size:12px !important; padding:6px 2px !important; }
+  .sched-card table.sched td.td-sched { font-size:16px !important; padding:11px 3px !important; font-weight:900 !important; }
+  .sched-card table.sched td.td-col-collapsed,.sched-card table.sched th.th-ampm-collapsed { width:22px !important; min-width:22px !important; }
+  .sched-card .schedule-mobile,#scheduleMobile { display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; }
+}
+
+
+/* v18: desktop schedule width comes from proportional column sizing in renderSchedTable */
+@media (min-width:769px) {
+  .sched-card table.sched { width:100% !important; min-width:0 !important; max-width:none !important; table-layout:fixed !important; }
+  .sched-card .table-wrap { overflow-x:auto !important; }
+  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:auto !important; min-width:0 !important; }
+  .sched-card table.sched td.td-name input { width:calc(100% - 22px) !important; min-width:0 !important; font-size:13px !important; }
+  .sched-card table.sched td.td-sched { font-size:15px !important; }
+  .sched-card .schedule-mobile,#scheduleMobile { display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; }
+}
 </style>
 </head>
 <body>
@@ -1062,58 +1115,3 @@ loadData();
 </script>
 </body>
 </html>
-
-
-/* v14: improve member-name readability on mobile schedule */
-@media (max-width:600px) {
-  .mobile-grid-name { font-size:12px !important; font-weight:800 !important; }
-}
-
-/* v16: desktop restore native schedule table and use balanced two-column layout */
-@media (min-width:769px) {
-  .sched-memo-wrap { display:grid !important; grid-template-columns:minmax(0, 2fr) minmax(300px, 1fr) !important; gap:16px !important; align-items:start !important; }
-  .sched-card,.memo-card { width:auto !important; min-width:0 !important; flex:none !important; }
-  .sched-card .table-wrap { overflow-x:auto !important; }
-  .sched-card table.sched { display:table !important; width:100% !important; min-width:620px !important; table-layout:fixed !important; }
-  .sched-card .schedule-mobile { display:none !important; }
-  .sched-card table.sched colgroup col:last-child { display:none !important; }
-  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:120px !important; }
-  .sched-card table.sched th.th-day { padding:8px 4px !important; font-size:12px !important; }
-  .sched-card table.sched th.th-ampm-toggle { padding:5px 2px !important; }
-  .sched-card table.sched td.td-sched { padding:9px 4px !important; font-size:14px !important; font-weight:800 !important; }
-  .sched-card table.sched td.td-col-collapsed,.sched-card table.sched th.th-ampm-collapsed { width:20px !important; }
-  .memo-card .table-wrap { overflow-x:auto !important; }
-  table.memo { width:100% !important; table-layout:fixed !important; }
-  .memo-name-th,.memo-name-td { width:100px !important; min-width:100px !important; }
-  .memo-td textarea { font-size:12px !important; min-height:66px !important; }
-}
-
-
-/* v17: expand desktop schedule table across card; suppress duplicate mobile grid */
-@media (min-width:769px) {
-  .sched-card { min-width:0 !important; }
-  .sched-card .table-wrap { width:100% !important; overflow-x:hidden !important; }
-  .sched-card table.sched { width:100% !important; min-width:0 !important; max-width:100% !important; table-layout:fixed !important; }
-  .sched-card table.sched colgroup col:first-child { width:112px !important; }
-  .sched-card table.sched colgroup col:not(:first-child):not(:last-child) { width:auto !important; }
-  .sched-card table.sched colgroup col:last-child { width:0 !important; display:none !important; }
-  .sched-card table.sched tr > th:last-child:not(.col-name),
-  .sched-card table.sched tr > td:last-child:not(.col-name) { display:none !important; }
-  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:112px !important; min-width:112px !important; }
-  .sched-card table.sched th.th-day { font-size:13px !important; padding:9px 4px !important; }
-  .sched-card table.sched th.th-ampm-toggle { font-size:12px !important; padding:6px 2px !important; }
-  .sched-card table.sched td.td-sched { font-size:16px !important; padding:11px 3px !important; font-weight:900 !important; }
-  .sched-card table.sched td.td-col-collapsed,.sched-card table.sched th.th-ampm-collapsed { width:22px !important; min-width:22px !important; }
-  .sched-card .schedule-mobile,#scheduleMobile { display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; }
-}
-
-
-/* v18: desktop schedule width comes from proportional column sizing in renderSchedTable */
-@media (min-width:769px) {
-  .sched-card table.sched { width:100% !important; min-width:0 !important; max-width:none !important; table-layout:fixed !important; }
-  .sched-card .table-wrap { overflow-x:auto !important; }
-  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:auto !important; min-width:0 !important; }
-  .sched-card table.sched td.td-name input { width:calc(100% - 22px) !important; min-width:0 !important; font-size:13px !important; }
-  .sched-card table.sched td.td-sched { font-size:15px !important; }
-  .sched-card .schedule-mobile,#scheduleMobile { display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; }
-}
