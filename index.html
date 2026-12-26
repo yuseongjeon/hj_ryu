@@ -283,6 +283,41 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 
+
+/* ===== Responsive redesign v2: readable mobile schedule ===== */
+.schedule-mobile { display:none; }
+@media (max-width:600px) {
+  .header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .header-title { grid-column:1 / -1; }
+  .week-nav { grid-column:1; order:initial; min-width:0; }
+  .week-label { min-width:0; white-space:normal; }
+  .btn-today { grid-column:2; order:initial; }
+  .btn-save { grid-column:2; order:initial; }
+  .save-status { grid-column:1; order:initial; }
+  .sched-card .table-wrap { display:none; }
+  .schedule-mobile { display:block; padding:8px; background:#f5f7fb; }
+  .mobile-day-card { background:#fff; border:1px solid #dbe3ef; border-radius:12px; overflow:hidden; margin:0 0 10px; box-shadow:0 1px 4px rgba(30,55,90,.05); }
+  .mobile-day-head { display:flex; align-items:center; gap:8px; padding:10px 12px; background:#eaf0fb; border-bottom:1px solid #dbe3ef; color:#203453; }
+  .mobile-day-head strong { font-size:16px; }
+  .mobile-day-head span { font-size:13px; color:#52647f; }
+  .mobile-day-head em { margin-left:auto; font-size:11px; font-style:normal; color:#b43a40; background:#fff0f0; padding:3px 7px; border-radius:20px; }
+  .mobile-member-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; border-bottom:1px solid #edf1f6; }
+  .mobile-member-row:last-child { border-bottom:0; }
+  .mobile-member-name { flex:1; min-width:0; font-size:13px; font-weight:600; color:#26344b; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mobile-slots { display:flex; gap:6px; }
+  .mobile-slot { width:66px; min-height:42px; border:1px solid #dce3ee; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-family:inherit; cursor:pointer; }
+  .mobile-slot small { font-size:10px; font-weight:500; opacity:.8; }
+  .mobile-slot strong { font-size:14px; line-height:1.1; }
+  .mobile-slot.o { background:#e4f6ec; border-color:#b8e5ce; color:#16794b; }
+  .mobile-slot.x { background:#fff0f0; border-color:#f1c7c7; color:#b83236; }
+  .mobile-slot.mj { background:#fff6d9; border-color:#eedc9c; color:#805d00; }
+  .mobile-slot.empty { background:#f5f7fa; color:#7d899b; }
+  .mobile-slot:active { transform:scale(.97); }
+  .memo-card .table-wrap { overflow-x:visible; }
+  table.memo { table-layout:fixed; }
+  .memo-name-th,.memo-name-td { width:84px; min-width:84px; }
+  .memo-td textarea { min-height:76px; }
+}
 </style>
 </head>
 <body>
@@ -345,6 +380,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
       </div>
       <div class="table-wrap">
         <table class="sched" id="schedTable"></table>
+        <div class="schedule-mobile" id="scheduleMobile"></div>
       </div>
     </div>
 
@@ -577,6 +613,32 @@ function renderSchedTable() {
     }
   }
   t.innerHTML = h;
+  renderMobileSchedule();
+}
+
+function renderMobileSchedule() {
+  const host = document.getElementById('scheduleMobile');
+  if (!host) return;
+  const wd = getSchedData(), dates = getDates();
+  let html = '';
+  for (let d = 0; d < 7; d++) {
+    html += '<section class="mobile-day-card">';
+    html += '<div class="mobile-day-head"><strong>' + DAYS[d] + '</strong><span>' + fmt(dates[d]) + '</span>' + (DAY_CLS[d] === 'weekend' ? '<em>주말</em>' : '') + '</div>';
+    html += '<div class="mobile-member-list">';
+    for (let m = 0; m < MEMBER_COUNT; m++) {
+      if (hiddenMembers.has(m)) continue;
+      html += '<div class="mobile-member-row"><div class="mobile-member-name">' + esc(members[m]) + '</div><div class="mobile-slots">';
+      for (let a = 0; a < 2; a++) {
+        const v = wd.schedules[m][d][a] || '';
+        const label = v || '—';
+        const cls = v === 'O' ? 'o' : v === 'X' ? 'x' : v === '미정' ? 'mj' : 'empty';
+        html += '<button type="button" class="mobile-slot ' + cls + '" aria-label="' + esc(members[m]) + ' ' + DAYS[d] + ' ' + PERIOD_LABELS[a] + ': ' + label + '" onclick="toggleCell(' + m + ',' + d + ',' + a + ')"><small>' + PERIOD_LABELS[a] + '</small><strong>' + label + '</strong></button>';
+      }
+      html += '</div></div>';
+    }
+    html += '</div></section>';
+  }
+  host.innerHTML = html;
 }
 
 /* ── 하단 멤버 메모 ── */
