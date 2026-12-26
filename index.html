@@ -394,6 +394,19 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 /* v7: inline version next to title */
 .header-version { display:inline-block; margin-left:5px; vertical-align:middle; font-size:10px; color:var(--text3); }
 .header-title { white-space:nowrap; }
+
+/* v8: restore previous horizontal summary table layout */
+@media (max-width:600px) {
+  .summary-wrap { overflow-x:auto !important; overflow-y:hidden !important; }
+  table.summary { display:table !important; width:100% !important; min-width:600px !important; table-layout:auto !important; border-collapse:collapse !important; }
+  table.summary tbody { display:table-row-group !important; }
+  table.summary tr { display:table-row !important; }
+  table.summary th, table.summary td { display:table-cell !important; }
+  table.summary td.sum-input-td { min-width:0 !important; }
+  .sum-row-label { width:42px !important; min-width:42px !important; padding:0 3px !important; font-size:10px !important; }
+  .sum-date-th { min-width:78px !important; padding:4px 2px !important; }
+  .sum-input-td textarea { min-width:78px !important; width:100% !important; min-height:42px !important; height:42px !important; padding:4px !important; font-size:10px !important; line-height:1.25 !important; text-align:center !important; }
+}
 </style>
 </head>
 <body>
@@ -568,17 +581,20 @@ function updateWeekLabel() {
 /* ── 상단 종합 일정 ── */
 function renderSummary() {
   const sd=getSumData(), dates=getDates(), t=document.getElementById('summaryTable');
-  let h='<tr class="summary-day-cards">';
+  let h='<tr><th class="sum-row-label">구분</th>';
   for(let d=0;d<7;d++){
-    const weekend=DAY_CLS[d]==='weekend';
-    h+='<td class="summary-day-card '+(weekend?'weekend':'weekday')+'"><div class="summary-day-title"><strong>'+fmt(dates[d])+'</strong><b>'+DAYS[d]+'</b></div>';
-    for(let a=0;a<2;a++){
-      const v=sd[d][a]||'';
-      h+='<div class="summary-period '+(a===0?'morning':'afternoon')+'"><label>'+PERIOD_LABELS[a]+'</label><textarea id="sum_'+d+'_'+a+'" placeholder="일정 입력" rows="2" oninput="updateSumCell('+d+','+a+',this.value);autoResize(this)" onkeydown="handleSumKey(event)">'+esc(v)+'</textarea></div>';
-    }
-    h+='</td>';
+    const cls=DAY_CLS[d]==='weekend'?'weekend':'weekday';
+    h+='<th class="sum-date-th '+cls+'"><span class="sum-date-num">'+fmt(dates[d])+'</span><span class="sum-date-day">'+DAYS[d]+'</span></th>';
   }
   h+='</tr>';
+  for(let a=0;a<2;a++){
+    h+='<tr><th class="sum-row-label">'+PERIOD_LABELS[a]+'</th>';
+    for(let d=0;d<7;d++){
+      const v=sd[d][a]||'';
+      h+='<td class="sum-input-td '+(v?'has-val':'')+'"><textarea id="sum_'+d+'_'+a+'" placeholder="일정" rows="2" oninput="updateSumCell('+d+','+a+',this.value);autoResize(this)" onkeydown="handleSumKey(event)">'+esc(v)+'</textarea></td>';
+    }
+    h+='</tr>';
+  }
   t.innerHTML=h;
 }
 
