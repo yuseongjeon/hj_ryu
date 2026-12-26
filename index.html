@@ -1074,3 +1074,72 @@ loadData();
 @media (max-width:600px) {
   .mobile-grid-name { font-size:12px !important; font-weight:800 !important; }
 }
+
+
+/* v15: PC layout refreshed using the mobile weekly grid as the primary schedule view */
+@media (min-width:601px) {
+  body { background:#f3f6fb; }
+  .header {
+    min-height:68px; height:auto; flex-wrap:nowrap; padding:10px clamp(20px,3vw,44px);
+    gap:16px; background:rgba(255,255,255,.96); border-bottom:1px solid #dce3ee;
+    box-shadow:0 3px 14px rgba(25,45,80,.06);
+  }
+  .header-title { font-size:18px; white-space:nowrap; }
+  .week-nav { background:#f2f5fa; border-color:#dce3ee; border-radius:10px; }
+  .week-label { font-size:14px; min-width:190px; }
+  .btn-today,.btn-save { min-height:40px; border-radius:9px; font-size:13px; }
+  .main { max-width:1560px; padding:22px clamp(18px,2.5vw,36px) 36px; }
+  .card { border:1px solid #dce3ee; border-radius:14px; box-shadow:0 3px 14px rgba(25,45,80,.045); margin-bottom:18px; }
+  .card-head { padding:13px 18px; background:#edf3ff; border-bottom:1px solid #dce7fb; }
+  .card-head-title { color:#234b9a; font-size:13px; letter-spacing:.02em; }
+  .card-head-badge { background:#dfeaff; color:#315fe8; font-size:11px; padding:4px 10px; }
+  .sched-memo-wrap { display:flex; flex-direction:column; gap:0; }
+  .sched-card,.memo-card { width:100%; flex:none; overflow:hidden; }
+  .sched-card .table-wrap { overflow:visible; background:#fff; }
+  .sched-card table.sched { display:none; }
+  .sched-card .schedule-mobile { display:block; padding:0; background:#fff; }
+  #scheduleMobile { display:block !important; width:100%; min-height:0 !important; visibility:visible !important; }
+  .mobile-overview { background:#fff; border:0; border-radius:0; overflow:hidden; }
+  .mobile-legend { justify-content:flex-start; gap:18px; padding:10px 18px; font-size:12px; color:#58657a; background:#f8faff; border-bottom:1px solid #e5ebf5; }
+  .mobile-legend b { min-width:22px; border-radius:5px; padding:2px 4px; }
+  .mobile-grid-scroll { overflow-x:visible; width:100%; }
+  table.mobile-grid { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; }
+  .mobile-grid th,.mobile-grid td { padding:0; border-right:1px solid #e5ebf3; border-bottom:1px solid #e5ebf3; }
+  .mobile-grid th:first-child { width:150px; }
+  .mobile-name-head { position:sticky; left:0; z-index:3; background:#eaf0fa; font-size:12px; font-weight:700; text-align:center; color:#34445f; }
+  .mobile-date-head { height:54px; text-align:center; background:#eaf0fa; color:#34445f; }
+  .mobile-date-head strong { display:block; font-size:15px; line-height:1.25; }
+  .mobile-date-head small { display:block; font-size:12px; font-weight:600; margin-top:3px; }
+  .mobile-date-head.weekend { color:#b3323a; background:#fff0f1; }
+  .mobile-date-head.saturday { color:#1558bd; background:#e7f0ff; }
+  .mobile-date-head.sunday-holiday { color:#b3323a; background:#fff0f1; }
+  .mobile-date-head em { display:block; font-size:10px; font-style:normal; font-weight:700; }
+  .mobile-grid-name { position:sticky; left:0; z-index:2; width:150px; height:76px; padding:0 12px !important; text-align:left !important; white-space:normal; overflow-wrap:anywhere; background:#f8faff; color:#25344c; font-size:14px; font-weight:700; }
+  .mobile-grid tbody tr:nth-child(even) .mobile-grid-name { background:#f1f5fc; }
+  .mobile-grid-cell { height:76px; background:#fff; vertical-align:middle; }
+  .mobile-grid tbody tr:nth-child(even) .mobile-grid-cell { background:#fcfdff; }
+  .mobile-grid-slots { display:flex; flex-direction:column; gap:5px; align-items:stretch; padding:6px; }
+  .mobile-grid-slot { width:100%; border:1px solid transparent; border-radius:7px; font-family:inherit; padding:0; cursor:pointer; touch-action:manipulation; }
+  .split-slot { height:30px; min-height:30px; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .split-slot small { font-size:11px; font-weight:600; }
+  .split-slot strong { font-size:14px; font-weight:900; }
+  .weekday-aligned-slots { gap:5px; }
+  .weekday-am-disabled { height:30px; min-height:30px; background:#f0f2f6; border-color:#e5e8ee; opacity:1; cursor:not-allowed; }
+  .weekday-slot { height:30px; min-height:30px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:900; }
+  .mobile-grid-slot.o { background:#e2f6eb; color:#087647; border-color:#c9ebd9; }
+  .mobile-grid-slot.x { background:#ffebeb; color:#b4232d; border-color:#f7d4d4; }
+  .mobile-grid-slot.mj { background:#fff4d3; color:#866000; border-color:#f1e4b8; }
+  .mobile-grid-slot.empty { background:#f3f5f9; color:#8a97aa; border-color:#e8edf4; }
+  .mobile-grid-slot:hover:not(:disabled) { filter:brightness(.96); box-shadow:0 0 0 1px rgba(49,95,232,.12); }
+  .mobile-grid-slot:active:not(:disabled) { filter:brightness(.9); }
+  .mobile-grid-hint { display:none; }
+  .memo-card .table-wrap { overflow:visible; background:#fff; }
+  table.memo { table-layout:fixed; width:100%; }
+  .memo-name-th { width:150px; min-width:150px; background:#eaf0fa; font-size:12px; padding:10px 14px; }
+  .memo-head-th { background:#eaf0fa; font-size:12px; padding:10px 14px; text-align:left; }
+  .memo-name-td { width:150px; min-width:150px; background:#f8faff; }
+  .memo-name-label { padding:12px 14px; font-size:13px; font-weight:700; }
+  .memo-td { padding:5px; }
+  .memo-td textarea { min-height:58px; padding:10px 12px; font-size:13px; line-height:1.45; border-radius:7px; }
+  .memo-td textarea:focus { background:#f2f6ff; }
+}
