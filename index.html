@@ -414,6 +414,28 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
  #scheduleMobile .mobile-date-head.saturday { background:#e2edff !important; color:#1558bd !important; }
  #scheduleMobile .mobile-date-head.saturday strong,#scheduleMobile .mobile-date-head.saturday small { color:#1558bd !important; }
 }
+
+/* v12: keep week date and go-to-this-week controls single-line; align weekday status with weekend PM */
+@media (max-width:600px) {
+ .header { display:grid !important; grid-template-columns:minmax(0,1fr) 66px 66px !important; gap:6px !important; height:auto !important; min-height:92px; padding:8px 10px !important; align-items:center !important; }
+ .header-title { grid-column:1 / -1 !important; grid-row:1 !important; white-space:nowrap !important; }
+ .header-spacer { display:none !important; }
+ #weekNav { grid-column:1 !important; grid-row:2 !important; width:100% !important; min-width:0 !important; padding:3px !important; gap:2px !important; }
+ #weekNav > button { flex:0 0 22px !important; width:22px !important; }
+ #weekLabel { flex:1 1 auto !important; min-width:0 !important; white-space:nowrap !important; font-size:10px !important; padding:0 !important; }
+ .btn-today { grid-column:2 !important; grid-row:2 !important; width:66px !important; min-width:66px !important; margin:0 !important; padding:5px 2px !important; white-space:nowrap !important; flex-wrap:nowrap !important; font-size:10px !important; gap:2px !important; justify-content:center !important; }
+ .btn-today svg { width:11px; height:11px; flex:0 0 11px; }
+ .btn-today { font-size:0 !important; }
+ .btn-today::after { content:"이번 주로"; font-size:10px; white-space:nowrap; }
+ .btn-save { grid-column:3 !important; grid-row:2 !important; width:66px !important; min-width:66px !important; margin:0 !important; padding:5px 2px !important; white-space:nowrap !important; justify-content:center !important; }
+ .header > div[style*="width:20px"] { display:none !important; }
+ .save-status { grid-column:1 / -1 !important; grid-row:3 !important; }
+ #scheduleMobile .weekday-aligned-slots { display:flex !important; flex-direction:column !important; gap:3px !important; }
+ #scheduleMobile .weekday-am-disabled { height:46px !important; min-height:46px !important; width:100% !important; box-sizing:border-box !important; border:1px solid #e0e3e8 !important; border-radius:5px !important; background:#e9ebef !important; color:#a0a5ad !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:10px !important; font-weight:700 !important; opacity:1 !important; cursor:not-allowed !important; }
+ #scheduleMobile .weekday-slot { height:46px !important; min-height:46px !important; width:100% !important; box-sizing:border-box !important; display:flex !important; flex-direction:column !important; justify-content:center !important; align-items:center !important; gap:1px !important; padding:0 2px !important; }
+ #scheduleMobile .weekday-slot small { font-size:10px !important; font-weight:800 !important; line-height:1.1 !important; }
+ #scheduleMobile .weekday-slot strong { font-size:14px !important; line-height:1.1 !important; }
+}
 </style>
 </head>
 <body>
@@ -733,7 +755,7 @@ function renderMobileSchedule() {
         const v0=wd.schedules[m][d][0]||'',v1=wd.schedules[m][d][1]||'';
         const v=(v0===v1?v0:(v0===''&&v1===''?'':'미정'));
         const sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·', cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
-        html+='<td class="mobile-grid-cell weekday-cell"><button class="mobile-grid-slot weekday-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' '+(v||'미입력')+'" onclick="toggleWeekday('+m+','+d+')">'+sym+'</button></td>';
+        html+='<td class="mobile-grid-cell weekday-cell"><div class="mobile-grid-slots weekday-aligned-slots"><button class="mobile-grid-slot weekday-am-disabled" type="button" disabled aria-label="'+esc(members[m])+' '+DAYS[d]+' 오전 비활성화">오전</button><button class="mobile-grid-slot weekday-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' 오후 '+(v||'미입력')+'" onclick="toggleWeekday('+m+','+d+')"><small>오후</small><strong>'+sym+'</strong></button></div></td>
       } else {
         html+='<td class="mobile-grid-cell"><div class="mobile-grid-slots">';
         for(let a=0;a<2;a++){
