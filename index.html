@@ -327,6 +327,13 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+/* v4: explicitly size mobile schedule host to prevent collapsed blank section */
+@media (max-width:600px) {
+  #scheduleMobile { display:block !important; width:100%; min-height:120px; visibility:visible !important; }
+  #scheduleMobile .mobile-overview { display:block; min-height:120px; }
+  #scheduleMobile .mobile-grid-scroll { display:block; min-height:60px; }
+}
 </style>
 </head>
 <body>
@@ -649,6 +656,8 @@ function renderMobileSchedule() {
     html += '</tr>';
   }
   html += '</tbody></table></div><div class="mobile-grid-hint">각 날짜 칸: 위쪽 점심 · 아래쪽 저녁 / 터치하여 상태 변경</div></div>';
+  host.style.display = 'block';
+  host.style.minHeight = '120px';
   host.innerHTML=html;
 }
 
