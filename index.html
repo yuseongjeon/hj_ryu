@@ -756,7 +756,7 @@ function renderMobileSchedule() {
         const v=(v0===v1?v0:(v0===''&&v1===''?'':'미정'));
         const sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·', cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
         html += '<td class="mobile-grid-cell weekday-cell"><div class="mobile-grid-slots weekday-aligned-slots">';
-        html += '<button class="mobile-grid-slot weekday-am-disabled" type="button" disabled>오전</button>';
+        html += '<button class="mobile-grid-slot weekday-am-disabled" type="button" disabled aria-label="평일 오전 비활성화"></button>';
         html += '<button class="mobile-grid-slot weekday-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' 오후 '+(v||'미입력')+'" onclick="toggleWeekday('+m+','+d+')"><small>오후</small><strong>'+sym+'</strong></button>';
         html += '</div></td>';
       } else {
@@ -770,7 +770,7 @@ function renderMobileSchedule() {
     }
     html+='</tr>';
   }
-  html+='</tbody></table></div><div class="mobile-grid-hint">평일은 통합 상태 · 주말/공휴일은 오전과 오후를 따로 설정</div></div>';
+  html+='</tbody></table></div></div>';
   host.style.display='block';host.style.minHeight='120px';host.innerHTML=html;
 }
 function toggleWeekday(m,d) {
