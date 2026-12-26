@@ -200,6 +200,89 @@
     .main { padding: 10px; }
     .btn-save svg { display: none; }
   }
+
+/* ===== UI/UX refresh v1.10: responsive visual layer only ===== */
+:root {
+  --bg:#f3f6fb; --surface:#fff; --surface2:#eef2f8;
+  --border:#dce3ee; --border2:#c4cfdf;
+  --text:#172033; --text2:#58657a; --text3:#8a97aa;
+  --accent:#315fe8; --accent-light:#eaf0ff;
+  --green:#16794b; --green-bg:#e5f6ed;
+  --red:#c0393a; --red-bg:#fff0f0;
+  --yellow:#8a6200; --yellow-bg:#fff6d9;
+  --radius:10px; --radius-lg:14px;
+  --shadow:0 2px 10px rgba(25,45,80,.06);
+}
+body { font-size:14px; line-height:1.45; }
+.header { height:auto; min-height:64px; padding:10px clamp(12px,2vw,28px); gap:12px; flex-wrap:wrap; box-shadow:0 2px 10px rgba(25,45,80,.04); }
+.header-title { font-size:16px; line-height:1.35; }
+.header-version { font-size:11px; }
+.week-nav { padding:5px; gap:6px; }
+.week-nav button { width:36px; height:36px; font-size:18px; }
+.week-label { font-size:13px; padding:0 8px; }
+.btn-today,.btn-save { min-height:40px; padding:9px 15px; font-size:13px; }
+.main { max-width:1800px; padding:clamp(12px,2vw,24px); }
+.card { margin-bottom:16px; border-radius:14px; }
+.card-head { padding:12px 16px; gap:10px; }
+.card-head-title { font-size:12px; letter-spacing:.04em; }
+.card-head-badge { font-size:11px; padding:4px 9px; }
+.summary-wrap,.table-wrap { overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#bdc9da transparent; }
+table.summary { min-width:770px; }
+.sum-date-th { padding:8px 6px; }
+.sum-date-num { font-size:12px; }
+.sum-date-day { font-size:13px; }
+.sum-input-td textarea { font-size:13px; min-height:58px; padding:9px; }
+.sched-memo-wrap { gap:16px; }
+.sched-card { flex-basis:68%; }
+.memo-card { flex-basis:calc(32% - 16px); }
+.th-day { padding:9px 6px; font-size:12px; }
+.th-ampm-inner { padding:8px 6px; }
+.td-name input { font-size:13px; padding:9px 7px; }
+.member-hide-btn { width:24px; min-height:40px; font-size:10px; }
+.td-sched { padding:10px 5px; font-size:13px; }
+.memo-name-th,.memo-head-th { padding:10px; font-size:12px; }
+.memo-name-label { padding:10px; font-size:13px; }
+.memo-td textarea { font-size:13px; padding:10px; min-height:72px; }
+.toast { bottom:calc(20px + env(safe-area-inset-bottom)); font-size:13px; padding:12px 18px; }
+button, .td-sched, .th-ampm-toggle, .th-ampm-collapsed { -webkit-tap-highlight-color:transparent; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width: 900px) {
+  .sched-memo-wrap { flex-direction:column; }
+  .sched-card,.memo-card { flex:none; width:100%; }
+  .main { padding:12px; }
+}
+@media (max-width: 600px) {
+  body { font-size:14px; }
+  .header { position:sticky; top:0; padding:9px 10px; gap:8px; min-height:unset; }
+  .header-title { font-size:14px; }
+  .header-version { font-size:10px; }
+  .header-spacer { display:none; }
+  .week-nav { order:3; flex:1 1 auto; justify-content:center; }
+  .week-label { min-width:108px; font-size:12px; }
+  .btn-today { order:4; margin-left:0; flex:0 0 auto; padding:8px 10px; }
+  .header > div[style*="width:20px"] { display:none; }
+  .btn-save { order:5; flex:0 0 auto; padding:8px 12px; }
+  .save-status { order:6; font-size:10px; }
+  .main { padding:9px; }
+  .card { margin-bottom:12px; border-radius:12px; }
+  .card-head { padding:10px 12px; flex-wrap:wrap; }
+  .card-head-title { font-size:11px; }
+  .card-head-badge { font-size:10px; }
+  table.summary { min-width:720px; }
+  .sum-input-td textarea { min-width:90px; font-size:12px; min-height:54px; }
+  .sched-card .table-wrap { overflow-x:auto; }
+  table.sched { min-width:520px; }
+  .td-name input { width:76px; font-size:12px; }
+  .td-sched { min-height:42px; padding:12px 4px; font-size:13px; }
+  .th-ampm-inner { padding:9px 4px; }
+  .memo-name-th { min-width:78px; }
+  .memo-td textarea { min-height:64px; font-size:13px; }
+  .week-picker-popup { left:auto; right:0; transform:none; min-width:250px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
 </style>
 </head>
 <body>
