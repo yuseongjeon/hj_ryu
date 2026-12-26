@@ -436,6 +436,21 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
  #scheduleMobile .weekday-slot small { font-size:10px !important; font-weight:800 !important; line-height:1.1 !important; }
  #scheduleMobile .weekday-slot strong { font-size:14px !important; line-height:1.1 !important; }
 }
+
+/* v13: retain original summary table appearance while fitting all seven days on mobile */
+@media (max-width:600px) {
+ .summary-wrap { overflow-x:hidden !important; width:100% !important; }
+ table.summary { display:table !important; width:100% !important; min-width:0 !important; max-width:100% !important; table-layout:fixed !important; border-collapse:collapse !important; }
+ table.summary tbody { display:table-row-group !important; }
+ table.summary tr { display:table-row !important; }
+ table.summary th,table.summary td { display:table-cell !important; box-sizing:border-box !important; }
+ .sum-row-label { width:28px !important; min-width:28px !important; max-width:28px !important; padding:2px 1px !important; font-size:9px !important; white-space:normal !important; }
+ .sum-date-th { width:auto !important; min-width:0 !important; max-width:none !important; padding:3px 0 !important; overflow:hidden !important; }
+ .sum-date-num { font-size:9px !important; line-height:1.15 !important; white-space:nowrap !important; }
+ .sum-date-day { font-size:10px !important; line-height:1.15 !important; }
+ .sum-input-td { width:auto !important; min-width:0 !important; padding:1px !important; }
+ .sum-input-td textarea { display:block !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:100% !important; height:48px !important; min-height:48px !important; max-height:100px !important; padding:2px !important; font-size:9px !important; line-height:1.2 !important; text-align:center !important; overflow-wrap:anywhere !important; resize:vertical !important; }
+}
 </style>
 </head>
 <body>
