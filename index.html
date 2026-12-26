@@ -359,6 +359,37 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .memo-td textarea { min-height:48px !important; height:48px !important; max-height:72px; padding:5px 6px !important; font-size:11px !important; line-height:1.3 !important; resize:vertical; }
   table.memo th { padding:4px 2px !important; font-size:10px !important; }
 }
+
+/* v6: schedule summary and memo optimized as readable mobile cards */
+@media (max-width:600px) {
+  .summary-wrap { overflow:visible !important; }
+  table.summary { display:block !important; width:100% !important; min-width:0 !important; border:0 !important; }
+  table.summary tbody { display:block; }
+  table.summary tr.summary-day-cards { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:7px; }
+  table.summary td.summary-day-card { display:block; min-width:0 !important; width:auto !important; border:1px solid #dbe3ef !important; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(22,45,75,.04); }
+  .summary-day-title { display:flex; justify-content:center; align-items:center; gap:7px; padding:7px 4px; background:#eaf0fb; color:#2c4263; border-bottom:1px solid #dbe3ef; }
+  .summary-day-title strong { font-size:12px; }
+  .summary-day-title b { font-size:12px; }
+  .summary-day-card.weekend .summary-day-title { background:#f9e9ec; color:#a62e3a; }
+  .summary-period { display:grid; grid-template-columns:38px minmax(0,1fr); align-items:stretch; gap:4px; padding:5px; border-bottom:1px solid #edf1f6; }
+  .summary-period:last-child { border-bottom:0; }
+  .summary-period label { display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; border-radius:5px; }
+  .summary-period.morning label { background:#fff0d8; color:#9a5b00; }
+  .summary-period.afternoon label { background:#e5efff; color:#285eae; }
+  .summary-period textarea { min-width:0 !important; width:100% !important; min-height:44px !important; height:44px !important; max-height:90px; padding:5px !important; font-size:11px !important; line-height:1.3 !important; text-align:left !important; border:1px solid #e1e7f0 !important; border-radius:5px; background:#fff !important; resize:vertical; }
+  .summary-period textarea:focus { outline:2px solid #9bbcf4; }
+  /* Memo: compact member label + usable note field, without oversized table rows */
+  .memo-card .table-wrap { overflow:visible !important; padding:6px; background:#f5f7fb; }
+  table.memo { display:block !important; width:100% !important; min-width:0 !important; border:0 !important; }
+  table.memo tbody { display:block; }
+  table.memo tr.memo-head-row { display:none !important; }
+  table.memo tr.memo-entry-row { display:grid !important; grid-template-columns:72px minmax(0,1fr); gap:6px; align-items:stretch; margin:0 0 6px; border:1px solid #dce4ef; border-radius:9px; background:#fff; overflow:hidden; }
+  .memo-name-td { display:flex !important; align-items:center; justify-content:center; width:auto !important; min-width:0 !important; padding:5px 3px !important; text-align:center !important; background:#eaf0fb !important; border:0 !important; }
+  .memo-name-label { font-size:11px !important; font-weight:700; color:#2c4263; overflow-wrap:anywhere; }
+  .memo-td { display:block; min-width:0; width:auto; padding:4px !important; border:0 !important; background:#fff !important; }
+  .memo-td textarea { display:block; width:100% !important; min-width:0 !important; min-height:44px !important; height:44px !important; max-height:110px; padding:6px 7px !important; font-size:11px !important; line-height:1.35 !important; resize:vertical; border:1px solid #e3e9f1 !important; border-radius:6px; background:#fff !important; }
+  .memo-td textarea:focus { outline:2px solid #9bbcf4; }
+}
 </style>
 </head>
 <body>
@@ -442,7 +473,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 const APPS_URL = 'https://script.google.com/macros/s/AKfycbz8Ntp7E45uyXDLSFieg28BDl_7H37yj7Purmc6unDA3CsF2wgEReXBu6qyvaNZ-tBn/exec';
 const DAYS    = ['수','목','금','토','일','월','화'];
 const DAY_CLS = ['weekday','weekday','weekday','weekend','weekend','weekday','weekday'];
-const PERIOD_LABELS = ['점심','저녁'];
+const PERIOD_LABELS = ['오전','오후'];
 const DEFAULT_HIDDEN_AM = new Set([0,1,2,5,6]);
 const MEMBER_COUNT = 8;
 
@@ -532,30 +563,19 @@ function updateWeekLabel() {
 
 /* ── 상단 종합 일정 ── */
 function renderSummary() {
-  const sd = getSumData();
-  const dates = getDates();
-  const t = document.getElementById('summaryTable');
-  let h = '';
-  h += '<tr><th class="sum-row-label" rowspan="3">일시</th>';
-  for (let d=0; d<7; d++) {
-    h += `<th class="sum-date-th ${DAY_CLS[d]}">`;
-    h += `<span class="sum-date-num">${fmt(dates[d])}</span>`;
-    h += `<span class="sum-date-day">${DAYS[d]}</span></th>`;
+  const sd=getSumData(), dates=getDates(), t=document.getElementById('summaryTable');
+  let h='<tr class="summary-day-cards">';
+  for(let d=0;d<7;d++){
+    const weekend=DAY_CLS[d]==='weekend';
+    h+='<td class="summary-day-card '+(weekend?'weekend':'weekday')+'"><div class="summary-day-title"><strong>'+fmt(dates[d])+'</strong><b>'+DAYS[d]+'</b></div>';
+    for(let a=0;a<2;a++){
+      const v=sd[d][a]||'';
+      h+='<div class="summary-period '+(a===0?'morning':'afternoon')+'"><label>'+PERIOD_LABELS[a]+'</label><textarea id="sum_'+d+'_'+a+'" placeholder="일정 입력" rows="2" oninput="updateSumCell('+d+','+a+',this.value);autoResize(this)" onkeydown="handleSumKey(event)">'+esc(v)+'</textarea></div>';
+    }
+    h+='</td>';
   }
-  h += '</tr><tr>';
-  for (let d=0; d<7; d++) {
-    const v = sd[d][0];
-    h += `<td class="sum-input-td${v?' has-val':''}" id="sum_${d}_0">`;
-    h += `<textarea placeholder="${PERIOD_LABELS[0]}" rows="2" oninput="updateSumCell(${d},0,this.value);autoResize(this)" onkeydown="handleSumKey(event)">${esc(v)}</textarea></td>`;
-  }
-  h += '</tr><tr>';
-  for (let d=0; d<7; d++) {
-    const v = sd[d][1];
-    h += `<td class="sum-input-td${v?' has-val':''}" id="sum_${d}_1">`;
-    h += `<textarea placeholder="${PERIOD_LABELS[1]}" rows="2" oninput="updateSumCell(${d},1,this.value);autoResize(this)" onkeydown="handleSumKey(event)">${esc(v)}</textarea></td>`;
-  }
-  h += '</tr>';
-  t.innerHTML = h;
+  h+='</tr>';
+  t.innerHTML=h;
 }
 
 function handleSumKey(e) {
@@ -710,27 +730,15 @@ function toggleWeekday(m,d) {
 
 /* ── 하단 멤버 메모 ── */
 function renderMemoTable() {
-  const md = getMemoData();
-  const t = document.getElementById('memoTable');
-  let h = '';
-  h += '<tr><th class="memo-name-th">이름</th><th class="memo-head-th">메모</th></tr>';
-  for (let m=0; m<MEMBER_COUNT; m++) {
-    const isHiddenMember = hiddenMembers.has(m);
-    if (isHiddenMember) {
-      h += `<tr class="memo-hidden">`;
-      h += `<td class="memo-name-td"><div class="memo-name-td-inner"><span class="memo-name-label">${esc(members[m])}</span></div></td>`;
-      h += `<td style="background:var(--surface2);border-color:var(--border)"></td>`;
-      h += `</tr>`;
-    } else {
-      const v = md[m] || '';
-      h += `<tr>`;
-      h += `<td class="memo-name-td"><div class="memo-name-td-inner"><span class="memo-name-label">${esc(members[m])}</span></div></td>`;
-      h += `<td class="memo-td" id="memo_${m}">`;
-      h += `<textarea placeholder="메모를 입력하세요..." oninput="updateMemo(${m},this.value)">${esc(v)}</textarea>`;
-      h += `</td></tr>`;
-    }
+  const md=getMemoData(), t=document.getElementById('memoTable');
+  let h='<tr class="memo-head-row"><th class="memo-name-th">멤버</th><th class="memo-head-th">개인 메모</th></tr>';
+  for(let m=0;m<MEMBER_COUNT;m++){
+    if(hiddenMembers.has(m)) continue;
+    const v=md[m]||'';
+    h+='<tr class="memo-entry-row"><td class="memo-name-td"><span class="memo-name-label">'+esc(members[m])+'</span></td>';
+    h+='<td class="memo-td" id="memo_'+m+'"><textarea placeholder="메모 입력…" oninput="updateMemo('+m+',this.value)">'+esc(v)+'</textarea></td></tr>';
   }
-  t.innerHTML = h;
+  t.innerHTML=h;
 }
 
 /* ── 핸들러 ── */
