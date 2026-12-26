@@ -284,7 +284,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 }
 
 
-/* ===== Responsive redesign v3: at-a-glance weekly matrix ===== */
+/* ===== Responsive redesign v4: weekday unified / weekend split ===== */
 .schedule-mobile { display:none; }
 @media (max-width:600px) {
   .header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
@@ -296,43 +296,39 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .sched-card .table-wrap { display:block; overflow:visible; }
   .sched-card table.sched { display:none; }
   .schedule-mobile { display:block; padding:7px; background:#f5f7fb; }
-  .mobile-overview { background:white; border:1px solid #d8e1ef; border-radius:12px; overflow:hidden; }
-  .mobile-legend { display:flex; justify-content:space-around; flex-wrap:wrap; gap:5px 8px; padding:9px 5px; font-size:10px; color:#506078; background:#f6f8fc; border-bottom:1px solid #e2e8f1; }
+  #scheduleMobile { display:block !important; width:100%; min-height:120px; visibility:visible !important; }
+  .mobile-overview { display:block; background:white; border:1px solid #d8e1ef; border-radius:12px; overflow:hidden; }
+  .mobile-legend { display:flex; justify-content:space-around; flex-wrap:wrap; gap:5px 8px; padding:8px 3px; font-size:10px; color:#506078; background:#f6f8fc; border-bottom:1px solid #e2e8f1; }
   .mobile-legend b { display:inline-block; min-width:17px; text-align:center; border-radius:4px; padding:1px 2px; }
   .legend-o { color:#087647; background:#dff5e9; } .legend-x { color:#b4232d; background:#ffe5e5; } .legend-mj { color:#866000; background:#fff2c7; }
-  .mobile-grid-scroll { width:100%; overflow-x:auto; }
+  .mobile-grid-scroll { display:block; width:100%; overflow-x:auto; }
   table.mobile-grid { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; }
   .mobile-grid th,.mobile-grid td { padding:0; border-right:1px solid #e7ecf3; border-bottom:1px solid #e7ecf3; }
-  .mobile-grid th:first-child { width:74px; }
-  .mobile-name-head { position:sticky; left:0; z-index:3; background:#e9eef7; font-size:11px; color:#34445f; }
-  .mobile-date-head { background:#e9eef7; text-align:center; height:40px; color:#34445f; }
+  .mobile-grid th:first-child { width:52px; }
+  .mobile-name-head { position:sticky; left:0; z-index:3; background:#e9eef7; font-size:10px; text-align:center; color:#34445f; }
+  .mobile-date-head { background:#e9eef7; text-align:center; height:42px; color:#34445f; }
   .mobile-date-head strong { display:block; font-size:12px; line-height:1.2; }
-  .mobile-date-head small { display:block; font-size:9px; font-weight:500; margin-top:2px; }
+  .mobile-date-head small { display:block; font-size:9px; font-weight:600; margin-top:2px; }
   .mobile-date-head.weekend { color:#b3323a; background:#f8e9ec; }
-  .mobile-grid-name { position:sticky; left:0; z-index:2; width:74px; background:#fff; text-align:left; padding:0 5px !important; font-size:11px; font-weight:600; color:#25344c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; height:42px; }
+  .mobile-date-head em { display:block; font-size:8px; font-style:normal; font-weight:700; color:#a12a34; }
+  .mobile-grid-name { position:sticky; left:0; z-index:2; width:52px; background:#fff; text-align:center !important; padding:0 2px !important; font-size:10px; font-weight:700; color:#25344c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; height:42px; }
   .mobile-grid-cell { height:42px; background:#fff; }
   .mobile-grid-slots { display:flex; flex-direction:column; gap:2px; align-items:stretch; padding:2px; }
-  .mobile-grid-slot { height:17px; min-height:17px; width:100%; border:0; border-radius:4px; font-size:10px; font-weight:800; line-height:17px; padding:0; font-family:inherit; touch-action:manipulation; }
+  .mobile-grid-slot { width:100%; border:0; border-radius:4px; font-family:inherit; padding:0; touch-action:manipulation; }
   .mobile-grid-slot.o { background:#dff5e9; color:#087647; }
   .mobile-grid-slot.x { background:#ffe5e5; color:#b4232d; }
   .mobile-grid-slot.mj { background:#fff2c7; color:#866000; }
   .mobile-grid-slot.empty { background:#f0f3f8; color:#8a97aa; }
+  .weekday-slot { height:36px; min-height:36px; font-size:13px; font-weight:900; line-height:36px; margin:3px 1px; width:calc(100% - 2px); }
+  .split-slot { height:18px; min-height:18px; display:flex; align-items:center; justify-content:space-between; gap:1px; padding:0 3px; }
+  .split-slot small { font-size:8px; font-weight:600; }
+  .split-slot strong { font-size:10px; font-weight:900; }
   .mobile-grid-slot:active { filter:brightness(.88); }
-  .mobile-grid-hint { padding:8px 9px; font-size:10px; color:#69788f; background:#f6f8fc; }
+  .mobile-grid-hint { padding:7px 8px; font-size:9px; color:#69788f; background:#f6f8fc; }
   .memo-card .table-wrap { overflow-x:visible; }
   table.memo { table-layout:fixed; }
   .memo-name-th,.memo-name-td { width:84px; min-width:84px; }
   .memo-td textarea { min-height:76px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
-}
-
-/* v4: explicitly size mobile schedule host to prevent collapsed blank section */
-@media (max-width:600px) {
-  #scheduleMobile { display:block !important; width:100%; min-height:120px; visibility:visible !important; }
-  #scheduleMobile .mobile-overview { display:block; min-height:120px; }
-  #scheduleMobile .mobile-grid-scroll { display:block; min-height:60px; }
 }
 </style>
 </head>
@@ -632,33 +628,55 @@ function renderSchedTable() {
   renderMobileSchedule();
 }
 
+function isKoreanHoliday(date) {
+  const key = date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  const holidays = {
+    2026:['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-01','2026-03-02','2026-05-01','2026-05-05','2026-05-24','2026-05-25','2026-06-03','2026-06-06','2026-07-17','2026-08-15','2026-08-17','2026-09-24','2026-09-25','2026-09-26','2026-10-03','2026-10-05','2026-10-09','2026-12-25'],
+    2027:['2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-01','2027-05-03','2027-05-05','2027-05-13','2027-06-06','2027-07-17','2027-07-19','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04','2027-10-09','2027-10-11','2027-12-25','2027-12-27']
+  };
+  return (holidays[date.getFullYear()]||[]).includes(key);
+}
 function renderMobileSchedule() {
-  const host = document.getElementById('scheduleMobile');
-  if (!host) return;
-  const wd = getSchedData(), dates = getDates();
-  const visible = Array.from({length:MEMBER_COUNT}, (_,m)=>m).filter(m=>!hiddenMembers.has(m));
-  let html = '<div class="mobile-overview"><div class="mobile-legend"><span><b class="legend-o">O</b> 가능</span><span><b class="legend-x">X</b> 불가</span><span><b class="legend-mj">△</b> 미정</span><span>· 미입력</span></div>';
-  html += '<div class="mobile-grid-scroll"><table class="mobile-grid"><thead><tr><th class="mobile-name-head">멤버</th>';
-  for(let d=0;d<7;d++) html += '<th class="mobile-date-head '+(DAY_CLS[d]==='weekend'?'weekend':'')+'"><strong>'+DAYS[d]+'</strong><small>'+fmt(dates[d])+'</small></th>';
-  html += '</tr></thead><tbody>';
-  for(const m of visible){
-    html += '<tr><th class="mobile-grid-name">'+esc(members[m])+'</th>';
-    for(let d=0;d<7;d++){
-      html += '<td class="mobile-grid-cell"><div class="mobile-grid-slots">';
-      for(let a=0;a<2;a++){
-        const v=wd.schedules[m][d][a]||'';
-        const symbol=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·';
-        const cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
-        html += '<button class="mobile-grid-slot '+cls+'" type="button" title="'+PERIOD_LABELS[a]+'" aria-label="'+esc(members[m])+' '+DAYS[d]+' '+PERIOD_LABELS[a]+' '+(v||'미입력')+'" onclick="toggleCell('+m+','+d+','+a+')">'+symbol+'</button>';
-      }
-      html += '</div></td>';
-    }
-    html += '</tr>';
+  const host=document.getElementById('scheduleMobile');
+  if(!host) return;
+  const wd=getSchedData(), dates=getDates();
+  const visible=Array.from({length:MEMBER_COUNT},(_,m)=>m).filter(m=>!hiddenMembers.has(m));
+  let html='<div class="mobile-overview"><div class="mobile-legend"><span><b class="legend-o">O</b> 가능</span><span><b class="legend-x">X</b> 불가</span><span><b class="legend-mj">△</b> 미정</span><span>· 미입력</span></div>';
+  html+='<div class="mobile-grid-scroll"><table class="mobile-grid"><thead><tr><th class="mobile-name-head">멤버</th>';
+  for(let d=0;d<7;d++){
+    const hol=isKoreanHoliday(dates[d]), wknd=DAY_CLS[d]==='weekend'||dates[d].getDay()===0||dates[d].getDay()===6;
+    html+='<th class="mobile-date-head '+(wknd||hol?'weekend':'')+'"><strong>'+DAYS[d]+'</strong><small>'+fmt(dates[d])+'</small>'+(hol?'<em>공휴일</em>':'')+'</th>';
   }
-  html += '</tbody></table></div><div class="mobile-grid-hint">각 날짜 칸: 위쪽 점심 · 아래쪽 저녁 / 터치하여 상태 변경</div></div>';
-  host.style.display = 'block';
-  host.style.minHeight = '120px';
-  host.innerHTML=html;
+  html+='</tr></thead><tbody>';
+  for(const m of visible){
+    html+='<tr><th class="mobile-grid-name">'+esc(members[m])+'</th>';
+    for(let d=0;d<7;d++){
+      const split=DAY_CLS[d]==='weekend'||dates[d].getDay()===0||dates[d].getDay()===6||isKoreanHoliday(dates[d]);
+      if(!split){
+        const v0=wd.schedules[m][d][0]||'',v1=wd.schedules[m][d][1]||'';
+        const v=(v0===v1?v0:(v0===''&&v1===''?'':'미정'));
+        const sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·', cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
+        html+='<td class="mobile-grid-cell weekday-cell"><button class="mobile-grid-slot weekday-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' '+(v||'미입력')+'" onclick="toggleWeekday('+m+','+d+')">'+sym+'</button></td>';
+      } else {
+        html+='<td class="mobile-grid-cell"><div class="mobile-grid-slots">';
+        for(let a=0;a<2;a++){
+          const v=wd.schedules[m][d][a]||'',sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·',cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty', label=a===0?'점심':'저녁';
+          html+='<button class="mobile-grid-slot split-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' '+label+' '+(v||'미입력')+'" onclick="toggleCell('+m+','+d+','+a+')"><small>'+label+'</small><strong>'+sym+'</strong></button>';
+        }
+        html+='</div></td>';
+      }
+    }
+    html+='</tr>';
+  }
+  html+='</tbody></table></div><div class="mobile-grid-hint">평일은 통합 상태 · 주말/공휴일은 점심과 저녁을 따로 설정</div></div>';
+  host.style.display='block';host.style.minHeight='120px';host.innerHTML=html;
+}
+function toggleWeekday(m,d) {
+  const sched=getSchedData().schedules[m][d];
+  const current=(sched[0]===sched[1]?sched[0]:(sched[0]===''&&sched[1]===''?'':'미정'));
+  const next=cycleState(current);
+  sched[0]=next;sched[1]=next;
+  renderSchedTable();saveMember(m);
 }
 
 /* ── 하단 멤버 메모 ── */
