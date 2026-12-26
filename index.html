@@ -284,39 +284,47 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 }
 
 
-/* ===== Responsive redesign v2: readable mobile schedule ===== */
+/* ===== Responsive redesign v3: at-a-glance weekly matrix ===== */
 .schedule-mobile { display:none; }
 @media (max-width:600px) {
   .header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
   .header-title { grid-column:1 / -1; }
   .week-nav { grid-column:1; order:initial; min-width:0; }
   .week-label { min-width:0; white-space:normal; }
-  .btn-today { grid-column:2; order:initial; }
-  .btn-save { grid-column:2; order:initial; }
+  .btn-today,.btn-save { grid-column:2; order:initial; }
   .save-status { grid-column:1; order:initial; }
   .sched-card .table-wrap { display:none; }
-  .schedule-mobile { display:block; padding:8px; background:#f5f7fb; }
-  .mobile-day-card { background:#fff; border:1px solid #dbe3ef; border-radius:12px; overflow:hidden; margin:0 0 10px; box-shadow:0 1px 4px rgba(30,55,90,.05); }
-  .mobile-day-head { display:flex; align-items:center; gap:8px; padding:10px 12px; background:#eaf0fb; border-bottom:1px solid #dbe3ef; color:#203453; }
-  .mobile-day-head strong { font-size:16px; }
-  .mobile-day-head span { font-size:13px; color:#52647f; }
-  .mobile-day-head em { margin-left:auto; font-size:11px; font-style:normal; color:#b43a40; background:#fff0f0; padding:3px 7px; border-radius:20px; }
-  .mobile-member-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; border-bottom:1px solid #edf1f6; }
-  .mobile-member-row:last-child { border-bottom:0; }
-  .mobile-member-name { flex:1; min-width:0; font-size:13px; font-weight:600; color:#26344b; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .mobile-slots { display:flex; gap:6px; }
-  .mobile-slot { width:66px; min-height:42px; border:1px solid #dce3ee; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-family:inherit; cursor:pointer; }
-  .mobile-slot small { font-size:10px; font-weight:500; opacity:.8; }
-  .mobile-slot strong { font-size:14px; line-height:1.1; }
-  .mobile-slot.o { background:#e4f6ec; border-color:#b8e5ce; color:#16794b; }
-  .mobile-slot.x { background:#fff0f0; border-color:#f1c7c7; color:#b83236; }
-  .mobile-slot.mj { background:#fff6d9; border-color:#eedc9c; color:#805d00; }
-  .mobile-slot.empty { background:#f5f7fa; color:#7d899b; }
-  .mobile-slot:active { transform:scale(.97); }
+  .schedule-mobile { display:block; padding:7px; background:#f5f7fb; }
+  .mobile-overview { background:white; border:1px solid #d8e1ef; border-radius:12px; overflow:hidden; }
+  .mobile-legend { display:flex; justify-content:space-around; flex-wrap:wrap; gap:5px 8px; padding:9px 5px; font-size:10px; color:#506078; background:#f6f8fc; border-bottom:1px solid #e2e8f1; }
+  .mobile-legend b { display:inline-block; min-width:17px; text-align:center; border-radius:4px; padding:1px 2px; }
+  .legend-o { color:#087647; background:#dff5e9; } .legend-x { color:#b4232d; background:#ffe5e5; } .legend-mj { color:#866000; background:#fff2c7; }
+  .mobile-grid-scroll { width:100%; overflow-x:auto; }
+  table.mobile-grid { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; }
+  .mobile-grid th,.mobile-grid td { padding:0; border-right:1px solid #e7ecf3; border-bottom:1px solid #e7ecf3; }
+  .mobile-grid th:first-child { width:74px; }
+  .mobile-name-head { position:sticky; left:0; z-index:3; background:#e9eef7; font-size:11px; color:#34445f; }
+  .mobile-date-head { background:#e9eef7; text-align:center; height:40px; color:#34445f; }
+  .mobile-date-head strong { display:block; font-size:12px; line-height:1.2; }
+  .mobile-date-head small { display:block; font-size:9px; font-weight:500; margin-top:2px; }
+  .mobile-date-head.weekend { color:#b3323a; background:#f8e9ec; }
+  .mobile-grid-name { position:sticky; left:0; z-index:2; width:74px; background:#fff; text-align:left; padding:0 5px !important; font-size:11px; font-weight:600; color:#25344c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; height:42px; }
+  .mobile-grid-cell { height:42px; background:#fff; }
+  .mobile-grid-slots { display:flex; flex-direction:column; gap:2px; align-items:stretch; padding:2px; }
+  .mobile-grid-slot { height:17px; min-height:17px; width:100%; border:0; border-radius:4px; font-size:10px; font-weight:800; line-height:17px; padding:0; font-family:inherit; touch-action:manipulation; }
+  .mobile-grid-slot.o { background:#dff5e9; color:#087647; }
+  .mobile-grid-slot.x { background:#ffe5e5; color:#b4232d; }
+  .mobile-grid-slot.mj { background:#fff2c7; color:#866000; }
+  .mobile-grid-slot.empty { background:#f0f3f8; color:#8a97aa; }
+  .mobile-grid-slot:active { filter:brightness(.88); }
+  .mobile-grid-hint { padding:8px 9px; font-size:10px; color:#69788f; background:#f6f8fc; }
   .memo-card .table-wrap { overflow-x:visible; }
   table.memo { table-layout:fixed; }
   .memo-name-th,.memo-name-td { width:84px; min-width:84px; }
   .memo-td textarea { min-height:76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 </style>
 </head>
@@ -620,25 +628,27 @@ function renderMobileSchedule() {
   const host = document.getElementById('scheduleMobile');
   if (!host) return;
   const wd = getSchedData(), dates = getDates();
-  let html = '';
-  for (let d = 0; d < 7; d++) {
-    html += '<section class="mobile-day-card">';
-    html += '<div class="mobile-day-head"><strong>' + DAYS[d] + '</strong><span>' + fmt(dates[d]) + '</span>' + (DAY_CLS[d] === 'weekend' ? '<em>주말</em>' : '') + '</div>';
-    html += '<div class="mobile-member-list">';
-    for (let m = 0; m < MEMBER_COUNT; m++) {
-      if (hiddenMembers.has(m)) continue;
-      html += '<div class="mobile-member-row"><div class="mobile-member-name">' + esc(members[m]) + '</div><div class="mobile-slots">';
-      for (let a = 0; a < 2; a++) {
-        const v = wd.schedules[m][d][a] || '';
-        const label = v || '—';
-        const cls = v === 'O' ? 'o' : v === 'X' ? 'x' : v === '미정' ? 'mj' : 'empty';
-        html += '<button type="button" class="mobile-slot ' + cls + '" aria-label="' + esc(members[m]) + ' ' + DAYS[d] + ' ' + PERIOD_LABELS[a] + ': ' + label + '" onclick="toggleCell(' + m + ',' + d + ',' + a + ')"><small>' + PERIOD_LABELS[a] + '</small><strong>' + label + '</strong></button>';
+  const visible = Array.from({length:MEMBER_COUNT}, (_,m)=>m).filter(m=>!hiddenMembers.has(m));
+  let html = '<div class="mobile-overview"><div class="mobile-legend"><span><b class="legend-o">O</b> 가능</span><span><b class="legend-x">X</b> 불가</span><span><b class="legend-mj">△</b> 미정</span><span>· 미입력</span></div>';
+  html += '<div class="mobile-grid-scroll"><table class="mobile-grid"><thead><tr><th class="mobile-name-head">멤버</th>';
+  for(let d=0;d<7;d++) html += '<th class="mobile-date-head '+(DAY_CLS[d]==='weekend'?'weekend':'')+'"><strong>'+DAYS[d]+'</strong><small>'+fmt(dates[d])+'</small></th>';
+  html += '</tr></thead><tbody>';
+  for(const m of visible){
+    html += '<tr><th class="mobile-grid-name">'+esc(members[m])+'</th>';
+    for(let d=0;d<7;d++){
+      html += '<td class="mobile-grid-cell"><div class="mobile-grid-slots">';
+      for(let a=0;a<2;a++){
+        const v=wd.schedules[m][d][a]||'';
+        const symbol=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·';
+        const cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
+        html += '<button class="mobile-grid-slot '+cls+'" type="button" title="'+PERIOD_LABELS[a]+'" aria-label="'+esc(members[m])+' '+DAYS[d]+' '+PERIOD_LABELS[a]+' '+(v||'미입력')+'" onclick="toggleCell('+m+','+d+','+a+')">'+symbol+'</button>';
       }
-      html += '</div></div>';
+      html += '</div></td>';
     }
-    html += '</div></section>';
+    html += '</tr>';
   }
-  host.innerHTML = html;
+  html += '</tbody></table></div><div class="mobile-grid-hint">각 날짜 칸: 위쪽 점심 · 아래쪽 저녁 / 터치하여 상태 변경</div></div>';
+  host.innerHTML=html;
 }
 
 /* ── 하단 멤버 메모 ── */
