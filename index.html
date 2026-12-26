@@ -389,6 +389,20 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
  .sum-date-th { width:79px !important; min-width:79px !important; }
  .sum-input-td textarea { width:79px !important; min-width:79px !important; height:42px !important; min-height:42px !important; font-size:10px !important; }
 }
+
+/* v10: Saturday blue; larger mobile schedule touch targets */
+@media (max-width:600px) {
+ .mobile-date-head.saturday { color:#245fbd !important; background:#e5efff !important; }
+ .mobile-date-head.sunday-holiday { color:#b3323a !important; background:#f8e9ec !important; }
+ .mobile-grid-name { height:auto !important; min-height:88px !important; vertical-align:middle; }
+ .mobile-grid-cell { height:auto !important; min-height:88px !important; vertical-align:middle; }
+ .mobile-grid-slots { gap:4px !important; padding:3px !important; }
+ .split-slot { height:44px !important; min-height:44px !important; padding:0 3px !important; display:flex !important; flex-direction:column !important; justify-content:center !important; gap:1px !important; }
+ .split-slot small { font-size:10px !important; line-height:1.1; }
+ .split-slot strong { font-size:13px !important; line-height:1.1; }
+ .weekday-slot { height:44px !important; min-height:44px !important; line-height:44px !important; font-size:14px !important; }
+ .mobile-grid-slot { touch-action:manipulation; }
+}
 </style>
 </head>
 <body>
@@ -695,8 +709,9 @@ function renderMobileSchedule() {
   let html='<div class="mobile-overview"><div class="mobile-legend"><span><b class="legend-o">O</b> 가능</span><span><b class="legend-x">X</b> 불가</span><span><b class="legend-mj">△</b> 미정</span><span>· 미입력</span></div>';
   html+='<div class="mobile-grid-scroll"><table class="mobile-grid"><thead><tr><th class="mobile-name-head">멤버</th>';
   for(let d=0;d<7;d++){
-    const hol=isKoreanHoliday(dates[d]), wknd=DAY_CLS[d]==='weekend'||dates[d].getDay()===0||dates[d].getDay()===6;
-    html+='<th class="mobile-date-head '+(wknd||hol?'weekend':'')+'"><strong>'+DAYS[d]+'</strong><small>'+fmt(dates[d])+'</small>'+(hol?'<em>공휴일</em>':'')+'</th>';
+    const hol=isKoreanHoliday(dates[d]), dow=dates[d].getDay(), wknd=DAY_CLS[d]==='weekend'||dow===0||dow===6;
+    const dayColor=dow===6?'saturday':(dow===0||hol?'sunday-holiday':(wknd?'weekend':''));
+    html+='<th class="mobile-date-head '+dayColor+'"><strong>'+DAYS[d]+'</strong><small>'+fmt(dates[d])+'</small>'+(hol?'<em>공휴일</em>':'')+'</th>';
   }
   html+='</tr></thead><tbody>';
   for(const m of visible){
@@ -711,7 +726,7 @@ function renderMobileSchedule() {
       } else {
         html+='<td class="mobile-grid-cell"><div class="mobile-grid-slots">';
         for(let a=0;a<2;a++){
-          const v=wd.schedules[m][d][a]||'',sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·',cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty', label=a===0?'점심':'저녁';
+          const v=wd.schedules[m][d][a]||'',sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·',cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty', label=a===0?'오전':'오후';
           html+='<button class="mobile-grid-slot split-slot '+cls+'" type="button" aria-label="'+esc(members[m])+' '+DAYS[d]+' '+label+' '+(v||'미입력')+'" onclick="toggleCell('+m+','+d+','+a+')"><small>'+label+'</small><strong>'+sym+'</strong></button>';
         }
         html+='</div></td>';
@@ -719,7 +734,7 @@ function renderMobileSchedule() {
     }
     html+='</tr>';
   }
-  html+='</tbody></table></div><div class="mobile-grid-hint">평일은 통합 상태 · 주말/공휴일은 점심과 저녁을 따로 설정</div></div>';
+  html+='</tbody></table></div><div class="mobile-grid-hint">평일은 통합 상태 · 주말/공휴일은 오전과 오후를 따로 설정</div></div>';
   host.style.display='block';host.style.minHeight='120px';host.innerHTML=html;
 }
 function toggleWeekday(m,d) {
