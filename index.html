@@ -585,6 +585,16 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .memo-card { flex:0 0 calc(30% - 12px) !important; min-width:0 !important; }
 }
 
+
+/* v22: restore Tuesday cells hidden by obsolete legacy last-column rules */
+@media (min-width:769px) {
+  .sched-card table.sched colgroup col:last-child { display:table-column !important; width:auto !important; }
+  .sched-card table.sched tr > th:last-child:not(.col-name),
+  .sched-card table.sched tr > td:last-child:not(.col-name) { display:table-cell !important; }
+  .sched-card table.sched tr > th:last-child:not(.col-name),
+  .sched-card table.sched tr > td:last-child:not(.col-name) { min-width:40px !important; }
+}
+
 </style>
 </head>
 <body>
