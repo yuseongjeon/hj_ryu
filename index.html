@@ -664,15 +664,12 @@ function renderSchedTable() {
   const t = document.getElementById('schedTable');
   let h = '';
 
-  // colgroup: 각 열 너비 고정, 마지막 더미 열이 나머지 공간 흡수
+  // colgroup: PC 표 전체 너비를 이름 열과 14개 시간 슬롯에 비례 배분
   h += '<colgroup>';
-  h += '<col style="width:70px">';
-  for (let d=0; d<7; d++) {
-    for (let a=0; a<2; a++) {
-      h += isHidden(d,a) ? '<col style="width:16px">' : '<col style="width:46px">';
-    }
-  }
-  h += '<col>'; // 더미 열 — 나머지 너비 흡수
+  const colWeights = [1.8];
+  for (let d=0; d<7; d++) for (let a=0; a<2; a++) colWeights.push(isHidden(d,a) ? 0.32 : 1);
+  const colTotal = colWeights.reduce((sum,w)=>sum+w,0);
+  for (const w of colWeights) h += '<col style="width:'+((w/colTotal)*100).toFixed(3)+'%">';
   h += '</colgroup>';
 
   // Row 1: 요일 헤더
@@ -681,7 +678,6 @@ function renderSchedTable() {
     const span = 2;
     h += `<th class="th-day ${DAY_CLS[d]}" colspan="${span}">${DAYS[d]}<br><span class="d-sub">${fmt(getDates()[d])}</span></th>`;
   }
-  h += '<th style="background:var(--surface2);border-left:1px solid var(--border)"></th>'; // 더미
   h += '</tr>';
 
   // Row 2: 점심/저녁 토글 헤더
@@ -712,7 +708,7 @@ function renderSchedTable() {
       h += `<button class="member-hide-btn" onclick="toggleMember(${m})">▶</button>`;
       h += `<input value="${esc(members[m])}" onchange="updateMember(${m},this.value)" placeholder="멤버 ${m+1}">`;
       h += `</div></td>`;
-      h += `<td colspan="15" style="background:var(--surface2);border-color:var(--border)"></td>`;
+      h += `<td colspan="14" style="background:var(--surface2);border-color:var(--border)"></td>`;
       h += `</tr>`;
     } else {
       h += `<tr>`;
@@ -733,7 +729,6 @@ function renderSchedTable() {
           }
         }
       }
-      h += `<td style="background:var(--surface2);border-left:none;width:100%"></td>`; // 더미
       h += `</tr>`;
     }
   }
@@ -1110,5 +1105,16 @@ loadData();
   .sched-card table.sched th.th-ampm-toggle { font-size:12px !important; padding:6px 2px !important; }
   .sched-card table.sched td.td-sched { font-size:16px !important; padding:11px 3px !important; font-weight:900 !important; }
   .sched-card table.sched td.td-col-collapsed,.sched-card table.sched th.th-ampm-collapsed { width:22px !important; min-width:22px !important; }
+  .sched-card .schedule-mobile,#scheduleMobile { display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; }
+}
+
+
+/* v18: desktop schedule width comes from proportional column sizing in renderSchedTable */
+@media (min-width:769px) {
+  .sched-card table.sched { width:100% !important; min-width:0 !important; max-width:none !important; table-layout:fixed !important; }
+  .sched-card .table-wrap { overflow-x:auto !important; }
+  .sched-card table.sched th.col-name,.sched-card table.sched td.col-name { width:auto !important; min-width:0 !important; }
+  .sched-card table.sched td.td-name input { width:calc(100% - 22px) !important; min-width:0 !important; font-size:13px !important; }
+  .sched-card table.sched td.td-sched { font-size:15px !important; }
   .sched-card .schedule-mobile,#scheduleMobile { display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; }
 }
