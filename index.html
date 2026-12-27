@@ -905,8 +905,8 @@ function renderMobileSchedule() {
     for(let d=0;d<7;d++){
       const split=DAY_CLS[d]==='weekend'||dates[d].getDay()===0||dates[d].getDay()===6||isKoreanHoliday(dates[d]);
       if(!split){
-        const v0=wd.schedules[m][d][0]||'',v1=wd.schedules[m][d][1]||'';
-        const v=(v0===v1?v0:(v0===''&&v1===''?'':'미정'));
+        // 평일 PC 표에서 실제로 입력하는 오후(a=1)를 모바일의 통합 슬롯으로 표시
+        const v=wd.schedules[m][d][1]||'';
         const sym=v==='O'?'O':v==='X'?'X':v==='미정'?'△':'·', cls=v==='O'?'o':v==='X'?'x':v==='미정'?'mj':'empty';
         html += '<td class="mobile-grid-cell weekday-cell"><div class="mobile-grid-slots weekday-aligned-slots">';
         html += '<button class="mobile-grid-slot weekday-am-disabled" type="button" disabled aria-label="평일 오전 비활성화"></button>';
@@ -928,7 +928,8 @@ function renderMobileSchedule() {
 }
 function toggleWeekday(m,d) {
   const sched=getSchedData().schedules[m][d];
-  const current=(sched[0]===sched[1]?sched[0]:(sched[0]===''&&sched[1]===''?'':'미정'));
+  // 평일 통합 모바일 슬롯은 PC의 오후(a=1) 값을 기준으로 순환
+  const current=sched[1]||'';
   const next=cycleState(current);
   sched[0]=next;sched[1]=next;
   renderSchedTable();saveMember(m);
